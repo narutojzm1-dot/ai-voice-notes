@@ -1,0 +1,77 @@
+# 本地AI听记系统配置
+
+audio:
+  device: null          # null = 系统默认麦克风；也可填 `python main.py list-devices` 里的设备序号
+  samplerate: 16000      # VAD/ASR 都按 16kHz 单声道设计，不要改
+  channels: 1
+  queue_maxsize: 100     # 音频帧缓冲上限（约3.2秒），采集线程绝不阻塞，满了就丢最老的帧
+  # blocksize 不在这里配置：由 VAD 模型的窗口大小（silero-vad-lite 固定 32ms）决定，启动时自动对齐
+
+vad:
+  threshold: 0.5          # silero-vad 语音概率阈值，越低越灵敏（也越容易把噪音判成语音）
+  min_silence_ms: 600      # 连续静音超过这个时长就认为一句话说完，切出一个片段
+  max_utterance_s: 30      # 单个语音片段最长时长（防止一直说话导致片段无限增长）
+  pre_speech_ms: 300       # 语音开始前额外保留的音频，避免掐头
+  utterance_queue_maxsize: 20   # 待转录片段队列上限
+
+asr:
+  model_size: medium       # tiny/base/small/medium/large-v3；CPU 上 medium 是速度与准确率的平衡点
+  compute_type: int8        # CPU 量化推理，显著提速
+  language: null            # null = 自动检测语种，适合中英混合场景
+  cpu_threads: 8            # faster-whisper 用的 CPU 线程数，可按机器核数调整
+  retroactive_correction: true       # 拿到下一句音频后，回头把[上一句+这一句]合起来重新识别一次，
+                                        # 上一句文本如果变了就原位修正（只回看一句，不做更大范围回溯）
+  correction_backlog_threshold: 2      # 待转录 utterance 堆积超过这个数就临时跳过本轮修正，先保证不掉队；
+                                         # 说话语速快/机器较慢时可以调小这个值甚至设成 0（几乎总是跳过修正）
+
+llm:
+  enabled: true
+  base_url: "http://localhost:1234/v1"
+  api_key: "lm-studio"       # LM Studio 本地服务不校验 key，占位即可
+  model: null                  # null = 使用 LM Studio 当前 Load 的模型（不同版本可能要求填具体模型名，若报错请在此手动填写）
+  batch_interval_s: 300         # 每隔多久批量清洗+摘要一次（秒）
+  batch_max_segments: 40         # 或攒够这么多条也触发一次批量处理
+  request_timeout_s: 20           # 单次请求超时，超时则本轮跳过清洗，保留原始转录
+
+topic:
+  enabled: true
+  base_url_env: "OPENCODE_BASE_URL"   # OpenCode Zen 的 base_url 从这个环境变量读取（代码里会自动补上 /v1）
+  api_key_env: "OPENCODE_API_KEY"      # OpenCode Zen 的 api_key 从这个环境变量读取
+  model: "deepseek-v4-flash-free"        # 已实测跑通；deepseek-v4-flash/deepseek-v4-pro 需要账户有余额，账户提示 Insufficient balance，充值后可切换
+  interval_s: 45                          # 每隔多久滚动分析一次当前话题窗口（秒）
+  request_timeout_s: 20                    # 单次请求超时，超时则本轮跳过，不影响转录
+  # 每百万 token 的美元单价，GUI 里显示的费用只按这里配置过的模型算；没配的模型只显示 token 数、不显示费用。
+  # 这里的价格不是自动获取的（OpenCode Zen 的 /models 接口不返回价格），要去 https://opencode.ai 账户的
+  # Billing 页面自己核对填写，避免我编造的数字跟实际扣费对不上。免费模型（"-free"结尾）直接给 0 即可。
+  pricing:
+    deepseek-v4-flash-free: {prompt: 0, completion: 0}
+    mimo-v2.5-free: {prompt: 0, completion: 0}
+    ling-3.0-flash-free: {prompt: 0, completion: 0}
+    nemotron-3-ultra-free: {prompt: 0, completion: 0}
+    north-mini-code-free: {prompt: 0, completion: 0}
+    laguna-s-2.1-free: {prompt: 0, completion: 0}
+    # deepseek-v4-flash: {prompt: 0, completion: 0}       # 付费模型，价格自己核对后填这里
+    # claude-haiku-4-5: {prompt: 0, completion: 0}
+
+vision:
+  enabled: true
+  base_url: "http://localhost:1234/v1"   # 复用本地 LM Studio；需要额外在 LM Studio 里加载一个支持图片输入的模型（比如 Qwen2-VL、MiniCPM-V）
+  api_key: "lm-studio"
+  model: "google/gemma-4-e4b"              # 你 LM Studio 里已经下好的模型，支持图片输入（Vision 能力），已验证可用；如果换了别的视觉模型记得改这里
+  camera_index: 0                          # 本机摄像头设备号，一般 0 就是默认摄像头
+  request_timeout_s: 30                     # 单次识别超时，超时/模型没加载都只是跳过识别，图片本身照常保存
+  # 关掉的话截图还是会保存（当个纯视觉线索），只是不会自动识别内容、不会往专有名词表里加词
+  # enabled: false
+
+phone_upload:
+  enabled: true
+  port: 8765   # 手机和电脑在同一局域网时，用 GUI 里"手机拍照"弹出的二维码/地址访问
+
+storage:
+  db_path: "data/notes.db"
+  transcripts_dir: "data/transcripts"
+  captures_dir: "data/captures"
+
+logging:
+  log_dir: "logs"
+  level: "INFO"

@@ -1,0 +1,9 @@
+sounddevice>=0.5.1
+silero-vad-lite>=0.2.1
+faster-whisper>=1.1.0
+openai>=1.50.0
+pyyaml>=6.0
+ttkbootstrap>=1.10
+opencv-python-headless>=4.10
+flask>=3.0
+qrcode>=7.4
