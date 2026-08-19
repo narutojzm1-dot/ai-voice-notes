@@ -1,0 +1,113 @@
+<svg viewBox="0 0 1080 700" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="18" flood-color="#000000" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="700" fill="#cfd8e3"/>
+
+  <g filter="url(#shadow)">
+    <rect x="20" y="14" width="1040" height="672" rx="8" fill="#ffffff"/>
+
+    <!-- title bar -->
+    <rect x="20" y="14" width="1040" height="30" rx="8" fill="#eae5d8"/>
+    <rect x="20" y="30" width="1040" height="14" fill="#eae5d8"/>
+    <circle cx="40" cy="29" r="5.5" fill="#ec6a5e"/>
+    <circle cx="58" cy="29" r="5.5" fill="#f4bf4f"/>
+    <circle cx="76" cy="29" r="5.5" fill="#61c454"/>
+    <text x="96" y="33" font-size="12" fill="#55544f">本地AI听记</text>
+
+    <!-- top bar -->
+    <text x="38" y="86" font-size="20" font-weight="700" fill="#3e3f3a">本地AI听记</text>
+    <text x="38" y="104" font-size="11" fill="#55544f">持续监听 · 本地转录 · 全程离线</text>
+
+    <text x="580" y="76" font-size="11" fill="#55544f" text-anchor="end">音频 0 → 断句 0 → 转录 0 → 清洗 0 → 主题 0</text>
+    <text x="605" y="76" font-size="12" font-weight="700" fill="#93c54b">就绪</text>
+
+    <rect x="655" y="62" width="98" height="26" rx="4" fill="#93c54b"/>
+    <text x="704" y="79" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">▶ 开始录音</text>
+
+    <rect x="761" y="62" width="98" height="26" rx="4" fill="none" stroke="#d9534f" stroke-opacity="0.4" stroke-width="1.2"/>
+    <text x="810" y="79" font-size="12" font-weight="600" fill="#d9534f" fill-opacity="0.5" text-anchor="middle">■ 停止录音</text>
+
+    <rect x="897" y="62" width="70" height="26" rx="4" fill="none" stroke="#29abe0" stroke-width="1.2"/>
+    <text x="932" y="79" font-size="12" font-weight="600" fill="#29abe0" text-anchor="middle">📷 拍摄</text>
+
+    <rect x="975" y="62" width="86" height="26" rx="4" fill="none" stroke="#29abe0" stroke-width="1.2"/>
+    <text x="1018" y="79" font-size="12" font-weight="600" fill="#29abe0" text-anchor="middle">📱 手机拍照</text>
+
+    <!-- 录音记录 panel -->
+    <rect x="38" y="118" width="180" height="470" rx="6" fill="#ffffff" stroke="#e3ded2"/>
+    <rect x="38" y="118" width="3" height="470" fill="#8e8c84"/>
+    <text x="52" y="140" font-size="13" font-weight="700" fill="#3e3f3a">录音记录</text>
+    <line x1="52" y1="148" x2="204" y2="148" stroke="#8e8c84" stroke-width="1.5"/>
+
+    <text x="52" y="168" font-size="10" font-weight="600" fill="#55544f">标题</text>
+    <text x="150" y="168" font-size="10" font-weight="600" fill="#55544f">状态</text>
+    <line x1="52" y1="175" x2="204" y2="175" stroke="#e3ded2"/>
+    <rect x="46" y="182" width="164" height="34" fill="#eef1ea"/>
+    <text x="52" y="196" font-size="10.5" fill="#3e3f3a">周会：Q3 数据平台复盘</text>
+    <text x="52" y="210" font-size="9.5" fill="#55544f">已结束 · 6 段</text>
+
+    <rect x="46" y="562" width="164" height="24" rx="4" fill="none" stroke="#8e8c84" stroke-width="1"/>
+    <text x="128" y="578" font-size="10.5" fill="#55544f" text-anchor="middle">重命名</text>
+
+    <!-- 实时转录 panel -->
+    <rect x="230" y="118" width="470" height="470" rx="6" fill="#ffffff" stroke="#e3ded2"/>
+    <rect x="230" y="118" width="3" height="470" fill="#325d88"/>
+    <text x="246" y="140" font-size="13" font-weight="700" fill="#3e3f3a">实时转录</text>
+    <line x1="246" y1="148" x2="686" y2="148" stroke="#325d88" stroke-width="1.5"/>
+
+    <g font-size="11.5" fill="#3e3f3a">
+      <text x="246" y="172"><tspan fill="#55544f" font-size="10">14:00:00  </tspan>好，那我们开始吧，先看一下 Q3 数据平台这边的整体进展</text>
+      <text x="246" y="194"><tspan fill="#55544f" font-size="10">14:00:12  </tspan>核心链路已经切到新的存储方案了，延迟降了大概三成</text>
+      <text x="246" y="216" fill="#f47c3c"><tspan fill="#55544f" font-size="10">14:00:24  </tspan>有个问题，上周提到的内存扩容方案，最后是怎么定的<tspan font-size="10"> · 已修正</tspan></text>
+      <text x="246" y="238"><tspan fill="#55544f" font-size="10">14:00:36  </tspan>内存扩容方案已经拍板了，下个月开始灰度</text>
+      <text x="246" y="260"><tspan fill="#55544f" font-size="10">14:00:48  </tspan>另外张三这边负责的 OKR 对齐也基本完成了</text>
+      <text x="246" y="282"><tspan fill="#55544f" font-size="10">14:01:00  </tspan>截图里那个白板讨论的排期，大家回头对一下时间点</text>
+    </g>
+
+    <!-- 主题追踪 panel -->
+    <rect x="716" y="118" width="324" height="220" rx="6" fill="#ffffff" stroke="#e3ded2"/>
+    <rect x="716" y="118" width="3" height="220" fill="#29abe0"/>
+    <text x="732" y="140" font-size="13" font-weight="700" fill="#29abe0">主题追踪</text>
+    <line x1="732" y1="148" x2="1024" y2="148" stroke="#29abe0" stroke-width="1.5"/>
+
+    <text x="732" y="168" font-size="10" fill="#55544f">模型</text>
+    <rect x="758" y="157" width="150" height="18" rx="3" fill="none" stroke="#e3ded2"/>
+    <text x="765" y="170" font-size="9.5" fill="#29abe0">deepseek-v4-flash-free</text>
+    <text x="732" y="188" font-size="9.5" fill="#55544f">已用 4,494 tokens（约 $0.0000）· 3 次调用</text>
+
+    <text x="732" y="212" font-size="10.5" fill="#3e3f3a">
+      <tspan fill="#55544f" font-size="9.5">14:00:00–14:01:00  </tspan>
+      <tspan fill="#29abe0" font-weight="700" font-size="10">进行中  </tspan>
+    </text>
+    <text x="732" y="228" font-size="10.5" fill="#3e3f3a">Q3 数据平台进展、内存扩容方案定案</text>
+    <text x="732" y="244" font-size="10.5" fill="#3e3f3a">与 OKR 对齐</text>
+
+    <!-- 下方标签页面板 -->
+    <rect x="716" y="350" width="324" height="238" rx="6" fill="#ffffff" stroke="#e3ded2"/>
+    <rect x="716" y="350" width="324" height="26" fill="#f2efe6"/>
+    <rect x="716" y="373" width="80" height="3" fill="#325d88"/>
+    <text x="756" y="367" font-size="10.5" font-weight="700" fill="#3e3f3a" text-anchor="middle">人工记录</text>
+    <text x="876" y="367" font-size="10.5" fill="#55544f" text-anchor="middle">专有名词</text>
+    <text x="996" y="367" font-size="10.5" fill="#55544f" text-anchor="middle">画面记录</text>
+
+    <text x="732" y="396" font-size="9.5" fill="#55544f">真值记录，双击某条可修改</text>
+
+    <text x="732" y="416" font-size="9.5" font-weight="600" fill="#55544f">时间</text>
+    <text x="778" y="416" font-size="9.5" font-weight="600" fill="#55544f">内容</text>
+    <line x1="732" y1="422" x2="1024" y2="422" stroke="#e3ded2"/>
+    <text x="732" y="440" font-size="10" fill="#3e3f3a">14:00:30</text>
+    <text x="778" y="440" font-size="10" fill="#3e3f3a">内存扩容方案：11月灰度，12月全量</text>
+    <line x1="732" y1="448" x2="1024" y2="448" stroke="#f0ede3"/>
+    <text x="732" y="466" font-size="10" fill="#3e3f3a">14:00:55</text>
+    <text x="778" y="466" font-size="10" fill="#3e3f3a">张三跟进 OKR 对齐进度</text>
+
+    <rect x="732" y="558" width="220" height="22" rx="4" fill="none" stroke="#e3ded2"/>
+    <text x="740" y="573" font-size="9.5" fill="#8e8c84">记录点什么…</text>
+    <rect x="960" y="558" width="64" height="22" rx="4" fill="#29abe0"/>
+    <text x="992" y="573" font-size="10" font-weight="600" fill="#ffffff" text-anchor="middle">记录</text>
+  </g>
+</svg>
